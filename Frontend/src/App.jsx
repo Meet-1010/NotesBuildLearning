@@ -23,14 +23,14 @@ const App = () => {
   ])
 
   function fetchnotes() {
-    axios.get('http://localhost:8000/api/notes')
+    axios.get('https://notesbuildlearning.onrender.com/api/notes')
     .then((res) => {
       setNotes(res.data.notes);
     })
   }
 
   function handleDelete(noteId){
-    axios.delete(`http://localhost:8000/api/notes/${noteId}`)
+    axios.delete(`https://notesbuildlearning.onrender.com/api/notes/${noteId}`)
     .then((res) => {
       console.log(res.data);
       
@@ -42,7 +42,7 @@ const App = () => {
 
     const {title, description} = e.target.elements
 
-    axios.patch(`http://localhost:8000/api/notes/${noteId}`,{
+    axios.patch(`https://notesbuildlearning.onrender.com/api/notes/${noteId}`,{
       description:description.value
     })
     .then((res) => {
@@ -62,7 +62,7 @@ const App = () => {
     const {title, description} = e.target.elements
     console.log(title.value, description.value);
 
-    axios.post("http://localhost:8000/api/notes", {
+    axios.post("https://notesbuildlearning.onrender.com/api/notes", {
       title:title.value,
       description:description.value
     })
